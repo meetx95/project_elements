@@ -1,0 +1,31 @@
+<canvas id="myCanvas"></canvas>
+
+<style>
+  canvas {
+    border: 1px solid;
+  }
+</style>
+
+<script>
+  let x = 50,
+    y = 50,
+    dx = 1,
+    dy = 1;
+  let g = myCanvas.getContext("2d");
+  function draw() {
+    g.clearRect(0, 0, myCanvas.width, myCanvas.height);
+    g.beginPath();
+    g.arc(x, y, 20, 0, 7);
+    g.fill();
+    x += dx;
+    y += dy;
+    if (x + 20 > myCanvas.width || x - 20 < 0) {
+      dx = -dx;
+    }
+    if (y + 20 > myCanvas.height || y - 20 < 0) {
+      dy = -dy;
+    }
+    requestAnimationFrame(draw);
+  }
+  draw();
+</script>

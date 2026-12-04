@@ -1,0 +1,59 @@
+<body>
+  <div class="card"></div>
+</body>
+
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #000;
+  }
+
+  .card {
+    background-color: #121212;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    border-radius: 25px;
+    width: 300px;
+    height: 500px;
+    transition: border-color 0.3s ease;
+  }
+
+  .card:before {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 130%;
+    background-image: linear-gradient(180deg, #72008b, #08acac);
+    animation: animate 5s linear infinite;
+    box-shadow:
+      0 0 15px #72008b,
+      0 0 30px #08acac,
+      0 0 45px #72008b,
+      0 0 60px #08acac;
+  }
+
+  .card:after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    background: #121212;
+    border-radius: 25px;
+  }
+
+  @keyframes animate {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+</style>

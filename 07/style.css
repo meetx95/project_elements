@@ -1,0 +1,136 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #0f172a;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  color: #f8fafc;
+  padding: 2rem;
+}
+
+.card-scene {
+  width: 320px;
+  height: 420px;
+  perspective: 1100px;
+  cursor: pointer;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-scene:hover .card-inner,
+.card-scene:focus-visible .card-inner,
+.card-scene:focus-within .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-scene:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 8px;
+  border-radius: 22px;
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.card-front {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+}
+
+.badge {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.15);
+  color: #38bdf8;
+}
+
+.card-front h2 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.card-front p {
+  color: #94a3b8;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.card-back {
+  background: linear-gradient(145deg, #2563eb, #4f46e5);
+  transform: rotateY(180deg);
+}
+
+.card-back h3 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.specs {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.specs li {
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cta-btn {
+  display: inline-block;
+  text-align: center;
+  text-decoration: none;
+  background: #ffffff;
+  color: #1e1b4b;
+  font-weight: 700;
+  padding: 0.8rem 1.2rem;
+  border-radius: 12px;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.cta-btn:hover {
+  background: #e0e7ff;
+  transform: translateY(-2px);
+}
